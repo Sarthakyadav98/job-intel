@@ -1,0 +1,35 @@
+[
+  {"legal": ["API Terms of Service: Please link back to the URL on Remote OK and mention Remote OK as a source."]},
+  {
+    "slug": "remote-backend-engineer-lexa-3001",
+    "id": "3001",
+    "epoch": 1796600000,
+    "date": "2026-12-09T00:53:20+00:00",
+    "company": "Lexa",
+    "company_logo": "",
+    "position": "Backend Engineer",
+    "tags": ["backend", "typescript"],
+    "description": "<p>Node.js and Redis.</p>",
+    "location": "Worldwide",
+    "salary_min": 0,
+    "salary_max": 0,
+    "apply_url": "https://remoteOK.com/remote-jobs/remote-backend-engineer-lexa-3001",
+    "url": "https://remoteOK.com/remote-jobs/remote-backend-engineer-lexa-3001"
+  },
+  {
+    "slug": "remote-sales-manager-acme-3002",
+    "id": "3002",
+    "epoch": 1796600000,
+    "date": "2026-12-09T00:53:20+00:00",
+    "company": "Acme",
+    "company_logo": "",
+    "position": "Sales Manager",
+    "tags": ["sales"],
+    "description": "<p>Sell.</p>",
+    "location": "USA only",
+    "salary_min": 90000,
+    "salary_max": 150000,
+    "apply_url": "https://remoteOK.com/remote-jobs/remote-sales-manager-acme-3002",
+    "url": "https://remoteOK.com/remote-jobs/remote-sales-manager-acme-3002"
+  }
+]

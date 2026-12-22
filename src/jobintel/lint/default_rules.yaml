@@ -1,0 +1,36 @@
+# Generic writing rules shipped with Job Intel. Candidate-specific rules live in
+# <profile>/rules.yaml and override these by id.
+version: 1
+rules:
+  - id: unfilled-placeholder
+    pattern: '<[A-Z][^<>\n]{0,40}>|\[(?:TODO|TBD|Name|Company|Role)\]|\{\{[^}]*\}\}'
+    case_sensitive: true
+    message: "A template slot was left unfilled."
+
+  - id: cliche-hope-finds-you-well
+    pattern: 'hope (?:this|my) (?:email|message|note )?(?:finds|reaches) you well'
+    severity: warning
+    kinds: [email, dm, cover_letter]
+    message: "Generic opener. Start with something specific to them."
+
+  - id: cliche-passionate
+    pattern: "\\bI(?:'m| am) (?:very |really |truly |deeply )?passionate about"
+    severity: warning
+    message: "Generic claim. Show it with a specific thing you built."
+
+  - id: desperation-market
+    pattern: '\b(?:the )?(?:job )?market is (?:bad|tough|terrible|brutal|rough)\b'
+    severity: warning
+    kinds: [email, dm, cover_letter, form]
+    message: "Reads as desperate. Leave the market out."
+
+  - id: offer-urgency
+    pattern: "\\b(?:I have|I've got|I received|I'm holding) (?:an?|another|a competing) offer\\b"
+    severity: warning
+    message: "Only mention an offer if it is real and relevant. Never to create urgency."
+
+  - id: raw-url-in-email
+    pattern: '(?<![(<"])https?://[^\s)>]+'
+    severity: warning
+    kinds: [email, cover_letter]
+    message: "Emails link with descriptive text, not raw URLs."

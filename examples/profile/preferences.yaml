@@ -1,0 +1,36 @@
+tiers:
+  A:
+    name: Global remote
+    daily_quota: 5
+    require_india_eligible: true
+    floors:
+      - {amount: 20, currency: USD, period: hour}
+  B:
+    name: Startups
+    daily_quota: 5
+    floors:
+      - {amount: 1000, currency: USD, period: month}
+  C:
+    name: Large companies
+    daily_quota: 3
+max_emails_per_day: 12
+pattern_emails_allowed_tiers: [A, B]
+
+target_usd_per_hour: 20
+usd_rates: {USD: 1.0}
+sources:
+  enabled: [himalayas, remotive, remoteok, hn]
+  country: India
+  search_terms: [backend engineer, software engineer]
+skills:
+  strong: [TypeScript, PostgreSQL]
+  ok: [Rust]
+  avoid: [Java]
+outreach:
+  engine: manual
+  writing_sections: ["3"]
+  links:
+    portfolio: https://example.dev
+  signature: |
+    Thanks,
+    Asha Rao

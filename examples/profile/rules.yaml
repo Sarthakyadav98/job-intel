@@ -1,0 +1,13 @@
+version: 1
+rules:
+  - id: led-a-team-intern
+    pattern: '\b(?:led|lead|leading) (?:a|the|my) team\b'
+    applications: [intern]
+    message: "No 'led a team' in intern applications."
+  - id: ten-x-engineer
+    pattern: '\b10x engineer\b'
+    message: "Never write '10x engineer'."
+  - id: check-weekly-users
+    pattern: '\b10,000 weekly users\b'
+    audiences: [bigtech, hr, gig]
+    message: "User count is [CHECK]: startup outreach only."

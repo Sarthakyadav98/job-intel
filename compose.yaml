@@ -1,0 +1,43 @@
+# Local development and single-user production share this file.
+# Production adds compose.prod.yaml on top (named volume, restart policy).
+#
+#   docker compose build
+#   docker compose run --rm jobintel doctor
+#   docker compose run --rm jobintel lint - --kind resume --audience bigtech < draft.txt
+#
+#   docker compose run --rm jobintel run          # fetch, verify, score, print the shortlist
+#   docker compose up -d scheduler                # daily run at 07:40 IST
+#
+# Try it without personal data:  JOBINTEL_PROFILE_PATH=./examples/profile docker compose run --rm jobintel doctor
+
+services:
+  jobintel:
+    build: .
+    image: jobintel:${JOBINTEL_IMAGE_TAG:-dev}
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      JOBINTEL_DATA_DIR: /data
+      JOBINTEL_PROFILE_DIR: /profile
+    volumes:
+      - ${JOBINTEL_DATA_PATH:-./data}:/data
+      - ${JOBINTEL_PROFILE_PATH:-./profile}:/profile:ro
+    stdin_open: true   # lets `lint -` and the MCP server (stdio) read input
+    ports:
+      - "127.0.0.1:8765:8765"   # only used by `run --service-ports jobintel auth gmail`
+
+  scheduler:
+    build: .  # same Dockerfile and tag as jobintel; the second build is fully cached
+    image: jobintel:${JOBINTEL_IMAGE_TAG:-dev}
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      JOBINTEL_DATA_DIR: /data
+      JOBINTEL_PROFILE_DIR: /profile
+    volumes:
+      - ${JOBINTEL_DATA_PATH:-./data}:/data
+      - ${JOBINTEL_PROFILE_PATH:-./profile}:/profile:ro
+    command: ["schedule", "--at", "${JOBINTEL_RUN_AT:-07:40}", "--tz", "${JOBINTEL_TZ:-Asia/Kolkata}"]
+    restart: unless-stopped

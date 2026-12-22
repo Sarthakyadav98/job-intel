@@ -1,0 +1,42 @@
+# Personal data: never committed. Use examples/profile/ as the template.
+/profile/
+/data/
+/out/
+/archive/
+.env
+.env.*
+!.env.example
+*.db
+*.db-wal
+*.db-shm
+token*.json
+client_secret*.json
+*token*.json
+*client_secret*.json
+credentials*.json
+secrets/
+*.pem
+*.key
+*.p12
+*.sqlite
+*.sqlite3
+# Generated documents (resumes, cover letters) never belong in the repo
+*.pdf
+*.docx
+/applications/
+# Local agent settings
+.claude/settings.local.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Editors
+.vscode/
+.idea/

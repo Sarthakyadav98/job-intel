@@ -1,0 +1,34 @@
+profile_version: "1.0"
+candidate: Asha Rao
+facts:
+  - key: example-labs.reconciliation-api
+    kind: bullet
+    role: example-labs
+    section: "1.1"
+    label: PROOF
+    masters: [backend, fullstack, bigtech]
+    text: >-
+      Built a REST API for invoice reconciliation in TypeScript and PostgreSQL, used by the
+      finance team every day.
+  - key: example-labs.report-job
+    kind: bullet
+    role: example-labs
+    section: "1.1"
+    label: PROOF
+    masters: [backend, bigtech]
+    text: >-
+      Cut a nightly report job from 40 minutes to 6 minutes by replacing per-row queries with a
+      single batched query.
+  - key: metric.example-labs-users
+    kind: metric
+    role: example-labs
+    section: "1.1"
+    label: CHECK
+    text: Grew the product to 10,000 weekly users
+  - key: kvstore.summary
+    kind: project_line
+    role: kvstore
+    section: "2.1"
+    label: PROOF
+    masters: [backend, bigtech]
+    text: Log-structured key-value store with compaction and crash recovery; 25 property-based tests.

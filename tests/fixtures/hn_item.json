@@ -1,0 +1,32 @@
+{
+  "id": 46100000,
+  "type": "story",
+  "author": "whoishiring",
+  "title": "Ask HN: Who is hiring? (December 2026)",
+  "children": [
+    {
+      "id": 46100100,
+      "type": "comment",
+      "author": "founder_a",
+      "created_at_i": 1796400000,
+      "text": "Quillstack | Founding Engineer | REMOTE (Worldwide) | $90k-$120k<p>We build developer tools in TypeScript and Postgres.<p>Email jobs [at] quillstack [dot] dev with a short note. https://quillstack.dev/careers",
+      "children": []
+    },
+    {
+      "id": 46100101,
+      "type": "comment",
+      "author": "recruiter_b",
+      "created_at_i": 1796400100,
+      "text": "Megacorp | Senior Software Engineer | ONSITE (NYC)<p>Come work with us.",
+      "children": []
+    },
+    {
+      "id": 46100102,
+      "type": "comment",
+      "author": "someone",
+      "created_at_i": 1796400200,
+      "text": "Is anyone hiring in Berlin?",
+      "children": []
+    }
+  ]
+}
